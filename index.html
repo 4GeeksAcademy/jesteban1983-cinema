@@ -1,26 +1,74 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello World with Typescript</title>
-  </head>
-  <body class="min-h-screen bg-slate-100 text-slate-900">
-    <main class="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 p-6">
-      <h1 class="text-4xl font-bold tracking-tight">Hello World with Typescript</h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinema Seat Manager</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, sans-serif; background: #0f0f1a; color: #e0e0e0; padding: 24px; }
+    h1 { text-align: center; color: #f0c040; margin-bottom: 32px; font-size: 28px; }
+    .test-block { background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+    .test-block h2 { color: #a0c4ff; font-size: 16px; margin-bottom: 14px; border-bottom: 1px solid #2a2a4a; padding-bottom: 8px; }
+    .seat-map { border-collapse: collapse; margin: 8px 0; }
+    .seat-map th { color: #888; font-size: 11px; padding: 3px 5px; }
+    .seat-map .row-label { color: #888; font-size: 11px; padding-right: 8px; font-weight: bold; }
+    .seat { width: 28px; height: 28px; text-align: center; font-size: 12px; font-weight: bold; border-radius: 4px; border: 1px solid #333; }
+    .seat.free { background: #1e3a2f; color: #4ade80; }
+    .seat.occupied { background: #3a1e1e; color: #f87171; }
+    .log-entry { padding: 6px 10px; border-radius: 6px; margin: 4px 0; font-size: 13px; }
+    .log-entry.success { background: #1e3a2f; color: #4ade80; }
+    .log-entry.error { background: #3a1e1e; color: #f87171; }
+    .log-entry.info { background: #1e2a3a; color: #a0c4ff; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-right: 8px; margin-top: 8px; }
+    .occupied-badge { background: #3a1e1e; color: #f87171; }
+    .free-badge { background: #1e3a2f; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <h1>🎬 Cinema Seat Manager</h1>
 
-      <section class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <img
-          src="/rigo-baby.jpg"
-          alt="Hello Rigo"
-          class="h-64 w-full bg-slate-50 object-contain p-2"
-        />
-        <div class="p-5">
-          <h2 class="text-xl font-semibold text-slate-900">Hello Rigo</h2>
-          <p id="app" class="mt-2 text-sm text-slate-600"></p>
-        </div>
-      </section>
-    </main>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+  <div class="test-block">
+    <h2>PRUEBA 1 — Sala vacía</h2>
+    <div id="map-1"></div>
+    <div id="count-1"></div>
+  </div>
+
+  <div class="test-block">
+    <h2>PRUEBA 2 — Reservas válidas</h2>
+    <div id="log-2"></div>
+  </div>
+
+  <div class="test-block">
+    <h2>PRUEBA 3 — Asiento ya ocupado</h2>
+    <div id="log-3"></div>
+  </div>
+
+  <div class="test-block">
+    <h2>PRUEBA 4 — Fuera de rango</h2>
+    <div id="log-4"></div>
+  </div>
+
+  <div class="test-block">
+    <h2>PRUEBA 5 — Mapa actualizado + conteo</h2>
+    <div id="map-5"></div>
+    <div id="count-5"></div>
+  </div>
+
+  <div class="test-block">
+    <h2>PRUEBA 6 — Sala casi llena (78 ocupados)</h2>
+    <div id="map-6"></div>
+    <div id="count-6"></div>
+    <div id="log-6"></div>
+  </div>
+
+  <div class="test-block">
+    <h2>PRUEBA 7 — Sala completamente llena</h2>
+    <div id="map-7"></div>
+    <div id="count-7"></div>
+    <div id="log-7"></div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
 </html>
